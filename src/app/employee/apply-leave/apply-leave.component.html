@@ -1,0 +1,39 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h3 class="mb-4">Apply Leave 📝</h3>
+
+    <form [formGroup]="leaveForm" (ngSubmit)="submitLeave()">
+
+      <div class="mb-3">
+        <label>Leave Type</label>
+        <select class="form-control" formControlName="leave_type_id">
+          <option value="">Select</option>
+          <option value="1">Casual Leave</option>
+          <option value="2">Sick Leave</option>
+          <option value="3">Paid Leave</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label>Start Date</label>
+        <input type="date" class="form-control" formControlName="start_date">
+      </div>
+
+      <div class="mb-3">
+        <label>End Date</label>
+        <input type="date" class="form-control" formControlName="end_date">
+      </div>
+
+      <div class="mb-3">
+        <label>Reason</label>
+        <textarea class="form-control" formControlName="reason"></textarea>
+      </div>
+
+      <button class="btn btn-success">Apply Leave</button>
+    </form>
+
+    <div *ngIf="message" class="alert alert-info mt-3">
+      {{ message }}
+    </div>
+  </div>
+</div>

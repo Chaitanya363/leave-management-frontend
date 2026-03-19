@@ -1,0 +1,7 @@
+<!-- <router-outlet></router-outlet> -->
+
+
+<div [@routeAnimations]="prepareRoute(outlet)">
+    <app-navbar *ngIf="isLoggedIn"></app-navbar>
+  <router-outlet #outlet="outlet"></router-outlet>
+</div>

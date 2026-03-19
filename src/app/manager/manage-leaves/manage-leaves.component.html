@@ -1,0 +1,55 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Manage Leave Requests 👨‍💼</h3>
+
+  <button class="btn btn-success" (click)="downloadExcel()">
+    ⬇ Export Excel
+  </button>
+</div>
+
+  <table class="table table-bordered shadow">
+    <thead class="table-dark">
+      <tr>
+        <th>Employee</th>
+        <th>Type</th>
+        <th>Dates</th>
+        <th>Status</th>
+        <th>Comment</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let leave of leaves">
+        <td>{{ leave.employee_name }}</td>
+        <td>{{ leave.leave_type }}</td>
+        <td>{{ leave.start_date }} → {{ leave.end_date }}</td>
+        <td>
+          <span class="badge bg-secondary">{{ leave.status }}</span>
+        </td>
+
+        <td style="width: 200px;">
+          <input
+            class="form-control"
+            [(ngModel)]="commentMap[leave.id]"
+            placeholder="Add comment"
+          />
+        </td>
+
+        <td>
+          <button
+            class="btn btn-success btn-sm me-2"
+            (click)="updateStatus(leave.id, 'APPROVED')">
+            Approve
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="updateStatus(leave.id, 'REJECTED')">
+            Reject
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

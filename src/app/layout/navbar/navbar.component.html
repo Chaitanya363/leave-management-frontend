@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg premium-navbar">
+  <div class="container-fluid">
+
+    <!-- 🔷 Brand -->
+    <a class="navbar-brand brand-glow" routerLink="/">
+      <span class="brand-icon">🧭</span>
+      Leave Management
+    </a>
+
+    <!-- 🔷 Mobile toggle -->
+    <button
+      class="navbar-toggler custom-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 🔷 Menu -->
+    <div id="mainNavbar" class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto align-items-lg-center gap-lg-2">
+
+        <!-- ADMIN -->
+        <li class="nav-item" *ngIf="role === 'ADMIN'">
+          <a
+            class="nav-link premium-link"
+            routerLink="/admin"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: true }">
+            Dashboard
+          </a>
+        </li>
+
+        <!-- EMPLOYEE -->
+        <li class="nav-item" *ngIf="role === 'EMPLOYEE'">
+          <a
+            class="nav-link premium-link"
+            routerLink="/employee/apply"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: true }">
+            Apply Leave
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="role === 'EMPLOYEE'">
+          <a
+            class="nav-link premium-link"
+            routerLink="/employee/my-leaves"
+            routerLinkActive="active-link">
+            My Leaves
+          </a>
+        </li>
+
+        <!-- MANAGER -->
+        <li class="nav-item" *ngIf="role === 'MANAGER' || role === 'ADMIN'">
+          <a
+            class="nav-link premium-link"
+            routerLink="/manager/leaves"
+            routerLinkActive="active-link">
+            Manage Leaves
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- 🔷 Logout -->
+      <button class="btn btn-logout" (click)="logout()">
+        <span class="logout-dot"></span>
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>

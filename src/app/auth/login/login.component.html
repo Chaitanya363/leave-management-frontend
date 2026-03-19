@@ -1,0 +1,49 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <h2 class="text-center mb-4">🔐 Leave Management</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <!-- EMAIL -->
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" class="form-control" formControlName="email" placeholder="Enter email" />
+
+        <small class="text-danger" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+          Valid email is required
+        </small>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="mb-3">
+        <label>Password</label>
+        <input type="password" class="form-control" formControlName="password" placeholder="Enter password" />
+
+        <small class="text-danger" *ngIf="(loginForm.get('password')?.touched || loginForm.get('password')?.dirty)
+         && loginForm.get('password')?.errors?.['required']">
+          Password is required
+        </small>
+
+        <small class="text-danger" *ngIf="(loginForm.get('password')?.touched || loginForm.get('password')?.dirty)
+         && loginForm.get('password')?.errors?.['minlength']">
+          Password must be at least 6 characters
+        </small>
+      </div>
+
+      <!-- ERROR -->
+      <div *ngIf="errorMsg" class="alert alert-danger">
+        {{ errorMsg }}
+      </div>
+
+      <!-- BUTTON -->
+      <button class="btn btn-primary w-100" [disabled]="loginForm.invalid || loading">
+
+        <span *ngIf="!loading">Login</span>
+        <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+
+      </button>
+
+    </form>
+  </div>
+</div>

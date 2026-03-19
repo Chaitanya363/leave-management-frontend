@@ -1,0 +1,41 @@
+<div class="container mt-5">
+  <h3 class="mb-4">My Leaves 📋</h3>
+
+  <div *ngIf="loading">Loading...</div>
+
+  <table *ngIf="!loading && leaves.length" class="table table-bordered shadow">
+    <thead class="table-dark">
+      <tr>
+        <th>Type</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Status</th>
+        <th>Manager Comment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let leave of leaves">
+        <td>{{ leave.leave_type }}</td>
+        <td>{{ leave.start_date }}</td>
+        <td>{{ leave.end_date }}</td>
+        <td>
+          <span
+            class="badge"
+            [ngClass]="{
+              'bg-warning': leave.status === 'PENDING',
+              'bg-success': leave.status === 'APPROVED',
+              'bg-danger': leave.status === 'REJECTED'
+            }"
+          >
+            {{ leave.status }}
+          </span>
+        </td>
+        <td>{{ leave.manager_comment || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !leaves.length" class="alert alert-info">
+    No leave records found.
+  </div>
+</div>

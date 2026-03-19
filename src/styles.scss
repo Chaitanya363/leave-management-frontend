@@ -1,0 +1,203 @@
+// /* ===== GLOBAL THEME ===== */
+
+// @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+// * {
+//   font-family: 'Poppins', sans-serif;
+// }
+
+// body {
+//   background: linear-gradient(135deg, #667eea, #764ba2);
+//   min-height: 100vh;
+// }
+
+// /* Smooth cards */
+// .card {
+//   border: none;
+//   border-radius: 16px;
+//   transition: all 0.25s ease;
+// }
+
+// .card:hover {
+//   transform: translateY(-4px);
+//   box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+// }
+
+// /* Modern buttons */
+// .btn-primary {
+//   border-radius: 10px;
+//   font-weight: 500;
+//   transition: all 0.2s ease;
+// }
+
+// .btn-primary:hover {
+//   transform: translateY(-1px);
+// }
+
+// /* ===== DASHBOARD CARD POLISH ===== */
+
+// .card {
+//   border-radius: 18px;
+//   overflow: hidden;
+//   transition: all 0.25s ease;
+// }
+
+// .card:hover {
+//   transform: translateY(-6px) scale(1.01);
+//   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+// }
+
+// /* number emphasis */
+// .card h3 {
+//   font-weight: 600;
+//   color: #5a67d8;
+// }
+
+// /* ===== BUTTON RIPPLE ===== */
+
+// .btn {
+//   position: relative;
+//   overflow: hidden;
+// }
+
+// .btn::after {
+//   content: '';
+//   position: absolute;
+//   width: 0;
+//   height: 0;
+//   background: rgba(255, 255, 255, 0.35);
+//   border-radius: 50%;
+//   transform: translate(-50%, -50%);
+//   transition: width 0.4s ease, height 0.4s ease;
+//   pointer-events: none;
+// }
+
+// .btn:active::after {
+//   width: 200px;
+//   height: 200px;
+// }
+// /* ===== PAGE LAYOUT ===== */
+
+// .container {
+//   animation: pageFade 0.4s ease;
+// }
+
+// @keyframes pageFade {
+//   from {
+//     opacity: 0;
+//     transform: translateY(8px);
+//   }
+//   to {
+//     opacity: 1;
+//     transform: translateY(0);
+//   }
+// }
+
+
+
+
+
+
+/* =========================================
+   🔥 PREMIUM GLOBAL THEME
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --primary: #7c4dff;
+  --secondary: #00e5ff;
+  --bg-dark: #0f1226;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text-light: rgba(255, 255, 255, 0.9);
+}
+
+/* ===== BODY ===== */
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at 20% 20%, #1a1f4a, #0b0e22 60%);
+  color: var(--text-light);
+  min-height: 100vh;
+}
+
+/* ===== PREMIUM CARD ===== */
+
+.premium-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  transition: all 0.3s ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+/* ===== PREMIUM BUTTON ===== */
+
+.btn-premium {
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  border: none;
+  border-radius: 12px;
+  padding: 10px 22px;
+  font-weight: 600;
+  color: #fff;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 22px rgba(124, 77, 255, 0.35);
+}
+
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(124, 77, 255, 0.45);
+}
+
+/* ===== PREMIUM INPUT ===== */
+
+.premium-input {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  padding: 10px 14px !important;
+  transition: all 0.25s ease;
+}
+
+.premium-input:focus {
+  border-color: var(--secondary) !important;
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.25) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ===== PREMIUM TABLE ===== */
+
+.premium-table {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.premium-table th {
+  background: rgba(124, 77, 255, 0.25);
+  color: #fff;
+  font-weight: 600;
+}
+
+.premium-table td {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===== SECTION TITLE ===== */
+
+.section-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: linear-gradient(45deg, #00e5ff, #7c4dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
